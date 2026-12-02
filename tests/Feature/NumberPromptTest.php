@@ -183,6 +183,49 @@ it('starts with the minimum value when the down arrow is pressed and value is em
     expect($result)->toBe(10);
 });
 
+it('respects the minimum value when the down arrow is pressed and value is empty', function () {
+    Prompt::fake([Key::DOWN, Key::ENTER]);
+
+    $result = number(
+        label: 'How many items do you want to buy?',
+        min: 5,
+    );
+
+    expect($result)->toBe(5);
+});
+
+it('respects the maximum value when the up arrow is pressed and value is empty', function () {
+    Prompt::fake([Key::UP, Key::ENTER]);
+
+    $result = number(
+        label: 'How many degrees below zero?',
+        max: -5,
+    );
+
+    expect($result)->toBe(-5);
+});
+
+it('moves the cursor to the end when an arrow key fills the empty value', function () {
+    Prompt::fake([Key::UP, '5', Key::ENTER]);
+
+    $result = number(
+        label: 'How many items do you want to buy?',
+        min: 10,
+    );
+
+    expect($result)->toBe(105);
+
+    Prompt::fake([Key::DOWN, Key::BACKSPACE, Key::ENTER]);
+
+    $result = number(
+        label: 'How many items do you want to buy?',
+        min: 1,
+        max: 10,
+    );
+
+    expect($result)->toBe(1);
+});
+
 it('decreases when the down arrow is pressed', function () {
     Prompt::fake(['3', Key::DOWN, Key::DOWN, Key::ENTER]);
 
