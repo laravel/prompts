@@ -259,6 +259,30 @@ it('supports no default results', function ($options, $expected) {
     ],
 ]);
 
+it('shows long list options as selected', function () {
+    Prompt::fake([
+        Key::DOWN, // Highlight the long option
+        Key::SPACE, // Select the long option
+        Key::ENTER, // Confirm selection
+    ]);
+
+    $result = multisearch(
+        label: 'Which files do you want to publish?',
+        options: fn () => [
+            'resources/views/vendor/notifications/email-with-a-long-template-name.blade.php',
+            'resources/views/vendor/mail/html/message.blade.php',
+        ],
+    );
+
+    Prompt::assertStrippedOutputContains(<<<'OUTPUT'
+         │ › ◼ resources/views/vendor/notifications/email-with-a-long-template-nam…   │
+         │   ◻ resources/views/vendor/mail/html/message.blade.php                     │
+         └──────────────────────────────────────────────────────────────── 1 selected ┘
+        OUTPUT);
+
+    expect($result)->toBe(['resources/views/vendor/notifications/email-with-a-long-template-name.blade.php']);
+});
+
 it('transforms values', function () {
     Prompt::fake([Key::DOWN, Key::CTRL_A, Key::ENTER]);
 

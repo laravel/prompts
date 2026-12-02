@@ -111,13 +111,13 @@ class MultiSearchPromptRenderer extends Renderer implements Scrolling
 
         return implode(PHP_EOL, $this->scrollbar(
             array_map(function ($label, $key) use ($prompt) {
-                $label = $this->truncate($label, $prompt->terminal()->cols() - 12);
-
                 $index = array_search($key, array_keys($prompt->matches()));
                 $active = $index === $prompt->highlighted;
                 $selected = $prompt->isList()
                     ? in_array($label, $prompt->value())
                     : in_array($key, $prompt->value());
+
+                $label = $this->truncate($label, $prompt->terminal()->cols() - 12);
 
                 return match (true) {
                     $active && $selected => "{$this->cyan('› ◼')} {$label}  ",
