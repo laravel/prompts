@@ -18,7 +18,7 @@ class PasswordPromptRenderer extends Renderer
         return match ($prompt->state) {
             'submit' => $this
                 ->box(
-                    $this->dim($prompt->label),
+                    $this->dim($this->truncate($prompt->label, $prompt->terminal()->cols() - 6)),
                     $this->truncate($prompt->masked(), $maxWidth),
                 ),
 
