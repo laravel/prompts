@@ -78,8 +78,8 @@ class NumberPrompt extends Prompt
     protected function increaseValue(): void
     {
         if ($this->typedValue === '') {
-            $this->typedValue = (string) ($this->min === PHP_INT_MIN ? 1 : $this->min);
-            $this->cursorPosition++;
+            $this->typedValue = (string) ($this->min === PHP_INT_MIN ? min(1, $this->max) : $this->min);
+            $this->cursorPosition = mb_strlen($this->typedValue);
 
             return;
         }
@@ -101,8 +101,8 @@ class NumberPrompt extends Prompt
     protected function decreaseValue(): void
     {
         if ($this->typedValue === '') {
-            $this->typedValue = (string) ($this->max === PHP_INT_MAX ? 0 : $this->max);
-            $this->cursorPosition++;
+            $this->typedValue = (string) ($this->max === PHP_INT_MAX ? max(0, $this->min) : $this->max);
+            $this->cursorPosition = mb_strlen($this->typedValue);
 
             return;
         }
