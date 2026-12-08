@@ -1,6 +1,24 @@
 # Release Notes
 
-## [Unreleased](https://github.com/laravel/prompts/compare/v0.3.28...main)
+## [Unreleased](https://github.com/laravel/prompts/compare/v0.3.29...main)
+
+## [v0.3.29](https://github.com/laravel/prompts/compare/v0.3.28...v0.3.29) - 2026-12-07
+
+### What's Changed
+
+* fix: pass null to static Symfony `initDimensions()` via reflection by [@smnmsr](https://github.com/smnmsr) in https://github.com/laravel/prompts/pull/283
+* Drop unsupported Laravel and PHP versions from CI matrix by [@pushpak1300](https://github.com/pushpak1300) in https://github.com/laravel/prompts/pull/285
+* Revert "Drop unsupported Laravel and PHP versions from CI matrix" by [@pushpak1300](https://github.com/pushpak1300) in https://github.com/laravel/prompts/pull/286
+* Fix the arrow keys on an empty `number` prompt by [@imsvidskiy](https://github.com/imsvidskiy) in https://github.com/laravel/prompts/pull/288
+* Truncate the `password` label after submitting by [@imsvidskiy](https://github.com/imsvidskiy) in https://github.com/laravel/prompts/pull/287
+* Show selected long options as selected in `multisearch` by [@imsvidskiy](https://github.com/imsvidskiy) in https://github.com/laravel/prompts/pull/284
+
+### New Contributors
+
+* [@smnmsr](https://github.com/smnmsr) made their first contribution in https://github.com/laravel/prompts/pull/283
+* [@imsvidskiy](https://github.com/imsvidskiy) made their first contribution in https://github.com/laravel/prompts/pull/288
+
+**Full Changelog**: https://github.com/laravel/prompts/compare/v0.3.28...v0.3.29
 
 ## [v0.3.28](https://github.com/laravel/prompts/compare/v0.3.27...v0.3.28) - 2026-11-23
 
