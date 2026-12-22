@@ -48,7 +48,6 @@ it('prints a completion line after the task finishes in static mode with keepSum
     $task = new Task(label: 'My Task', keepSummary: true);
 
     $renderStatically = new ReflectionMethod($task, 'renderStatically');
-    $renderStatically->setAccessible(true);
     $renderStatically->invoke($task, fn (Logger $logger) => null);
 
     Prompt::assertStrippedOutputContains('✔ My Task');
@@ -60,7 +59,6 @@ it('does not print a completion line without keepSummary in static mode', functi
     $task = new Task(label: 'My Task');
 
     $renderStatically = new ReflectionMethod($task, 'renderStatically');
-    $renderStatically->setAccessible(true);
     $renderStatically->invoke($task, fn (Logger $logger) => null);
 
     Prompt::assertStrippedOutputDoesntContain('✔ My Task');
@@ -72,7 +70,6 @@ it('does not print a completion line when the callback throws in static mode', f
     $task = new Task(label: 'My Task', keepSummary: true);
 
     $renderStatically = new ReflectionMethod($task, 'renderStatically');
-    $renderStatically->setAccessible(true);
 
     expect(fn () => $renderStatically->invoke($task, function (Logger $logger) {
         throw new RuntimeException('boom');

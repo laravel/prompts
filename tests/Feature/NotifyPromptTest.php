@@ -7,6 +7,11 @@ class TestableNotifyPrompt extends NotifyPrompt
     /** @var array<int, string> */
     public array $executedCommand = [];
 
+    public function sendMacOS(): bool
+    {
+        return parent::sendMacOS();
+    }
+
     protected function execute(array $command): bool
     {
         $this->executedCommand = $command;
@@ -54,7 +59,7 @@ it('sets linux options', function () {
 it('builds the correct macOS command', function () {
     $prompt = new TestableNotifyPrompt('Hello', 'World');
 
-    $prompt->prompt();
+    $prompt->sendMacOS();
 
     expect($prompt->executedCommand[0])->toBe('osascript');
     expect($prompt->executedCommand[1])->toBe('-e');
@@ -62,7 +67,7 @@ it('builds the correct macOS command', function () {
     expect($prompt->executedCommand[2])->toContain('with title "Hello"');
     expect($prompt->executedCommand[2])->not->toContain('subtitle');
     expect($prompt->executedCommand[2])->not->toContain('sound name');
-})->skip(PHP_OS_FAMILY !== 'Darwin', 'macOS only');
+});
 
 it('includes subtitle and sound in macOS command', function () {
     $prompt = new TestableNotifyPrompt(
@@ -72,8 +77,8 @@ it('includes subtitle and sound in macOS command', function () {
         sound: 'Glass',
     );
 
-    $prompt->prompt();
+    $prompt->sendMacOS();
 
     expect($prompt->executedCommand[2])->toContain('subtitle "Sub"');
     expect($prompt->executedCommand[2])->toContain('sound name "Glass"');
-})->skip(PHP_OS_FAMILY !== 'Darwin', 'macOS only');
+});
