@@ -335,3 +335,45 @@ it('allows customizing the cancellation', function () {
 
     number(label: 'How many items do you want to buy?');
 })->throws(Exception::class, 'Cancelled.');
+
+it('keeps the cursor at the end when a large step changes the length by more than one character', function () {
+    Prompt::fake([Key::UP, '5', Key::ENTER]);
+
+    $result = number(
+        label: 'How many items do you want to buy?',
+        default: '9',
+        step: 1000,
+    );
+
+    expect($result)->toBe(10095);
+
+    Prompt::fake([Key::DOWN, '5', Key::ENTER]);
+
+    $result = number(
+        label: 'How many items do you want to buy?',
+        default: '1009',
+        step: 1000,
+    );
+
+    expect($result)->toBe(95);
+});
+
+it('keeps the cursor at the end when stepping across zero', function () {
+    Prompt::fake([Key::DOWN, '5', Key::ENTER]);
+
+    $result = number(
+        label: 'How many items do you want to buy?',
+        default: '0',
+    );
+
+    expect($result)->toBe(-15);
+
+    Prompt::fake([Key::UP, '5', Key::ENTER]);
+
+    $result = number(
+        label: 'How many items do you want to buy?',
+        default: '-1',
+    );
+
+    expect($result)->toBe(5);
+});
