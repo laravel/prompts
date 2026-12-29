@@ -89,9 +89,7 @@ class NumberPrompt extends Prompt
 
             $this->typedValue = (string) min($this->max, (int) $this->typedValue + $this->step);
 
-            if (mb_strlen($this->typedValue) > $previousValueLength) {
-                $this->cursorPosition++;
-            }
+            $this->cursorPosition = max(0, min(mb_strlen($this->typedValue), $this->cursorPosition + mb_strlen($this->typedValue) - $previousValueLength));
         }
     }
 
@@ -112,9 +110,7 @@ class NumberPrompt extends Prompt
 
             $this->typedValue = (string) max($this->min, (int) $this->typedValue - $this->step);
 
-            if (mb_strlen($this->typedValue) < $previousValueLength) {
-                $this->cursorPosition--;
-            }
+            $this->cursorPosition = max(0, min(mb_strlen($this->typedValue), $this->cursorPosition + mb_strlen($this->typedValue) - $previousValueLength));
         }
     }
 
