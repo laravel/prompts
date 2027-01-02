@@ -34,16 +34,21 @@ class Progress extends Prompt
      */
     public function __construct(public string $label, public iterable|int $steps, public string $hint = '')
     {
+        if (is_iterable($this->steps) && ! is_countable($this->steps)) {
+            // Counting a generator would exhaust it before map() can iterate
+            // over it, so materialize it first and count the resulting array.
+            $this->steps = iterator_to_array($this->steps, false);
+        }
+
         /** @phpstan-ignore assign.propertyType (PHPStan doesn't parse that we convert from iterable to int in the below match) */
         $this->total = match (true) {
             is_int($this->steps) => $this->steps,
             is_countable($this->steps) => count($this->steps),
-            is_iterable($this->steps) => iterator_count($this->steps),
             /** @phpstan-ignore match.unreachable (Technically we shouldn't be able to reach the default as should be int|countable|iterable ) */
             default => throw new InvalidArgumentException('Unable to count steps.'),
         };
 
-        if ($this->total === 0) {
+        if ($this->total < 1) {
             throw new InvalidArgumentException('Progress bar must have at least one item.');
         }
     }

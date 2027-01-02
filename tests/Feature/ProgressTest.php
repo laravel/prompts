@@ -159,3 +159,26 @@ it('can update the label and hint in manual mode', function () {
         Prompt::assertOutputContains(strtolower($state));
     }
 });
+
+it('renders a progress bar for a generator', function () {
+    Prompt::fake();
+
+    $result = progress(
+        label: 'Uppercasing States',
+        steps: (function () {
+            yield 'Alabama';
+            yield 'Alaska';
+        })(),
+        callback: function ($item) {
+            return strtoupper($item);
+        }
+    );
+
+    expect($result)->toBe(['ALABAMA', 'ALASKA']);
+
+    Prompt::assertStrippedOutputContains('2 / 2');
+});
+
+it('throws when the total number of steps is negative', function () {
+    new Laravel\Prompts\Progress('Adding States', -1);
+})->throws(InvalidArgumentException::class, 'Progress bar must have at least one item.');
